@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { TBCLI_VERSION } from './version.mjs';
 
 export const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
-export const DEFAULT_UPDATE_CACHE = path.join(os.homedir(), '.cache', 'tbcli', 'update-check.json');
-const LATEST_URL = 'https://registry.npmjs.org/@petercjl%2Ftbcli/latest';
+export const DEFAULT_UPDATE_CACHE = path.join(os.homedir(), '.cache', 'tbcli', 'update-check-lumyne.json');
+const LATEST_URL = 'https://registry.npmjs.org/@lumyne%2Ftbcli/latest';
 const PACKAGE_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 
 export function compareVersions(left, right) {
@@ -68,7 +68,7 @@ export function isPackagedNpmInstall(packageRoot = PACKAGE_ROOT) {
   if(path.basename(packageRoot)==='.runtime')return true;
   const normalized = path.resolve(packageRoot).split(path.sep).map((part) => part.toLowerCase());
   const nodeModules = normalized.lastIndexOf('node_modules');
-  return nodeModules >= 0 && normalized[nodeModules + 1] === '@petercjl' && normalized[nodeModules + 2] === 'tbcli';
+  return nodeModules >= 0 && normalized[nodeModules + 1] === '@lumyne' && normalized[nodeModules + 2] === 'tbcli';
 }
 
 export async function maybeAutoUpdate(args = {}, options = {}) {

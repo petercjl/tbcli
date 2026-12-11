@@ -59,7 +59,7 @@ export async function discoverSealseekWindows(options = {}) {
   const nodeInstallDir = requiredString(node.installPath, 'node.installPath');
   const npmGlobalDir = requiredString(node.npmGlobalDir, 'node.npmGlobalDir');
   const npmCli = path.win32.join(nodeInstallDir, 'node_modules', 'npm', 'bin', 'npm-cli.js');
-  const canonicalEntry = path.win32.join(npmGlobalDir, 'node_modules', '@petercjl', 'tbcli', 'scripts', 'tbcli.mjs');
+  const canonicalEntry = path.win32.join(npmGlobalDir, 'node_modules', '@lumyne', 'tbcli', 'scripts', 'tbcli.mjs');
   const desiredPathPrepend = [npmGlobalDir, nodeInstallDir, locations.powershellDir, locations.system32];
   return {
     ...locations,
@@ -69,7 +69,7 @@ export async function discoverSealseekWindows(options = {}) {
     npmGlobalDir,
     npmCli,
     canonicalEntry,
-    canonicalPackageJson: path.win32.join(npmGlobalDir, 'node_modules', '@petercjl', 'tbcli', 'package.json'),
+    canonicalPackageJson: path.win32.join(npmGlobalDir, 'node_modules', '@lumyne', 'tbcli', 'package.json'),
     canonicalCmd: path.win32.join(npmGlobalDir, 'tbcli.cmd'),
     canonicalPs1: path.win32.join(npmGlobalDir, 'tbcli.ps1'),
     legacyCmd: path.win32.join(nodeInstallDir, 'tbcli.cmd'),
@@ -150,7 +150,7 @@ export async function configureSealseekWindows(options = {}) {
 async function ownedTbcliShim(target, fsImpl) {
   try {
     const content = await fsImpl.readFile(target, 'utf8');
-    return /@petercjl[\\/]tbcli/i.test(content);
+    return /@lumyne[\\/]tbcli/i.test(content);
   } catch { return false; }
 }
 

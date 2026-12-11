@@ -40,7 +40,7 @@ Agent 可接收“帮我补全取数报表近期缺失数据”“只增补商�
 Supports macOS and Windows. Requires Node.js 20 or newer and Google Chrome:
 
 ```bash
-npm install -g @petercjl/tbcli
+npm install -g @lumyne/tbcli
 tbcli --help
 ```
 
@@ -468,7 +468,7 @@ tbcli update --agent sealseek --json
 
 The result must show the new CLI version and `skill.current: true` before
 starting `tbcli auth login`. If an old release does not yet recognize `tbcli
-update`, bootstrap once with `npm install -g @petercjl/tbcli@latest`, then use
+update`, bootstrap once with `npm install -g @lumyne/tbcli@latest`, then use
 the unified command for all later updates. Source-checkout developers should
 update through their repository workflow instead of replacing that checkout
 with a global npm package.
@@ -621,3 +621,7 @@ verification signal stops capture immediately.
 可向当前Agent提出：“用tbcli查询本店商品分析列表”“用tbcli搜索这个竞品编号，本店锚点是……”“用tbcli获取这个类目在指定日期的销量明星榜单”。提供类目、日期和必要商品编号，由Agent按当前合同执行。五类原名含“消耗占比”的渠道字段解释为人民币消耗金额；gmv单独保留为成交趋势值。
 
 竞品行为画像：提供商品ID，可选择7/15/30/90天及购买、浏览、收藏、加购、搜索人群；默认近30天购买，返回五类特征及来源。可向当前Agent发送：“用tbcli获取这个商品近30天购买人群画像。”
+
+## Lumyne package scope
+
+This line is distributed as `@lumyne/tbcli` with the same CLI and logical Skill name. The older scope remains a separate npm identity. Use the package-managed installation for the current Agent. Keep the old installation and its recoverable backup when moving a managed Skill to the new scope.

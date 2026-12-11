@@ -34,7 +34,7 @@ test('checks npm at most once per cache interval', async () => {
 });
 
 test('automatic update runs only for packaged installs and fetches a newer release', async () => {
-  assert.equal(isPackagedNpmInstall('/usr/local/lib/node_modules/@petercjl/tbcli'), true);
+  assert.equal(isPackagedNpmInstall('/usr/local/lib/node_modules/@lumyne/tbcli'), true);
   assert.equal(isPackagedNpmInstall('/workspace/tbcli'), false);
   const skipped = await maybeAutoUpdate({ _: ['doctor'] }, { isPackagedInstall: () => false });
   assert.equal(skipped.reason, 'source-checkout');

@@ -1,8 +1,8 @@
-# @petercjl/tbcli 更新说明
+# @lumyne/tbcli 更新说明
 
 发给当前使用的Agent：
 
-> 请为当前Agent更新 @petercjl/tbcli，完成配套Skill同步并验证可用。
+> 请为当前Agent更新 @lumyne/tbcli，完成配套Skill同步并验证可用。
 
 当前Agent识别自己的Skill目录和注册/刷新机制。包名不限制调用宿主；Node、服务账户、Python等运行前提由doctor核对。安装成功包含CLI与Skill两部分，仅npm成功仍是不完整。
 

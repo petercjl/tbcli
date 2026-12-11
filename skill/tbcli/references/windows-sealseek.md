@@ -35,7 +35,7 @@ $runtime = Get-Content -LiteralPath $runtimePath -Raw | ConvertFrom-Json
 $node = $runtime.node.executablePath
 $npmCli = Join-Path $runtime.node.installPath 'node_modules\npm\bin\npm-cli.js'
 $globalDir = $runtime.node.npmGlobalDir
-& $node $npmCli install --global --prefix $globalDir '@petercjl/tbcli@latest'
+& $node $npmCli install --global --prefix $globalDir '@lumyne/tbcli@latest'
 if ($LASTEXITCODE -ne 0) { throw 'tbcli npm install failed' }
 $entry = Join-Path $globalDir 'node_modules\@petercjl\tbcli\scripts\tbcli.mjs'
 & $node $entry setup sealseek --json

@@ -1,5 +1,5 @@
 {
   "name": "ecommerce-monthly-profit-report-skill",
   "version": "0.13.0",
-  "ownerPackage": "@petercjl/tbcli"
+  "ownerPackage": "@lumyne/tbcli"
 }

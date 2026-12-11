@@ -1,5 +1,5 @@
 {
-  "name": "@petercjl/tbcli",
+  "name": "@lumyne/tbcli",
   "version": "0.13.0",
   "description": "CLI for Taobao and Qianniu seller backend workflows",
   "type": "module",

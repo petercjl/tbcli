@@ -48,7 +48,7 @@ test('disables only PowerShell shims owned by tbcli', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tbcli-sealseek-shim-'));
   const canonicalPs1 = path.join(dir, 'tbcli.ps1');
   const legacyPs1 = path.join(dir, 'foreign.ps1');
-  await fs.writeFile(canonicalPs1, "& node 'node_modules/@petercjl/tbcli/scripts/tbcli.mjs'\n");
+  await fs.writeFile(canonicalPs1, "& node 'node_modules/@lumyne/tbcli/scripts/tbcli.mjs'\n");
   await fs.writeFile(legacyPs1, "Write-Output 'foreign'\n");
   const disabled = await disablePowerShellTbcliShims({ canonicalPs1, legacyPs1 });
   assert.equal(disabled.length, 1);
@@ -77,7 +77,7 @@ test('doctor inspection verifies the configured canonical environment', async ()
 test('clean setup installs to the runtime-info prefix and finalizes through the canonical entry', async () => {
   const environment = {
     nodePath: 'C:\\Managed\\node.exe', npmCli: 'C:\\Managed\\npm-cli.js', npmGlobalDir: 'C:\\Global',
-    canonicalEntry: 'C:\\Global\\node_modules\\@petercjl\\tbcli\\scripts\\tbcli.mjs', canonicalCmd: 'C:\\Global\\tbcli.cmd',
+    canonicalEntry: 'C:\\Global\\node_modules\\@lumyne\\tbcli\\scripts\\tbcli.mjs', canonicalCmd: 'C:\\Global\\tbcli.cmd',
   };
   const calls = [];
   const run = async (command, args) => {
@@ -87,7 +87,7 @@ test('clean setup installs to the runtime-info prefix and finalizes through the 
     return { stdout: '' };
   };
   const result = await performSealseekSetup({}, { platform: 'win32', environment, run, exists: async () => false });
-  assert.deepEqual(calls[0].args, [environment.npmCli, 'install', '--global', '--prefix', environment.npmGlobalDir, '@petercjl/tbcli@latest']);
+  assert.deepEqual(calls[0].args, [environment.npmCli, 'install', '--global', '--prefix', environment.npmGlobalDir, '@lumyne/tbcli@latest']);
   assert.deepEqual(calls[1].args, [environment.canonicalEntry, 'setup', 'sealseek', '--finalize', '--json']);
   assert.equal(result.cli.version, '0.7.0');
 });
@@ -95,7 +95,7 @@ test('clean setup installs to the runtime-info prefix and finalizes through the 
 test('setup does not reinstall an already canonical package', async () => {
   const environment = {
     nodePath: 'C:\\Managed\\node.exe', npmCli: 'C:\\Managed\\npm-cli.js', npmGlobalDir: 'C:\\Global',
-    canonicalEntry: 'C:\\Global\\node_modules\\@petercjl\\tbcli\\scripts\\tbcli.mjs', canonicalCmd: 'C:\\Global\\tbcli.cmd',
+    canonicalEntry: 'C:\\Global\\node_modules\\@lumyne\\tbcli\\scripts\\tbcli.mjs', canonicalCmd: 'C:\\Global\\tbcli.cmd',
   };
   const calls = [];
   const run = async (command, args) => {

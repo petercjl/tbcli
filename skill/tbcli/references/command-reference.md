@@ -27,7 +27,7 @@ updates a stale managed copy, and finally requires the Skill state to be
 `current`. A current linked Skill already follows the upgraded package. Stop
 without overwriting an unmanaged directory, foreign link, or broken link. If a
 legacy release does not recognize `tbcli update`, bootstrap once with `npm
-install -g @petercjl/tbcli@latest`, then immediately run the unified update
+install -g @lumyne/tbcli@latest`, then immediately run the unified update
 command. Do not keep npm and Skill upgrades as separate routine steps.
 For a source checkout, use the repository's update workflow instead of
 installing over it globally.

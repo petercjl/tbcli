@@ -11,7 +11,7 @@ import {
 } from '../sealseek-windows.mjs';
 
 const execFileAsync = promisify(execFile);
-const PACKAGE_NAME = '@petercjl/tbcli@latest';
+const PACKAGE_NAME = '@lumyne/tbcli@latest';
 
 async function runCaptured(command, args) {
   try {

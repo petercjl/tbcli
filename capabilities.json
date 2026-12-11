@@ -1,5 +1,5 @@
 {
-  "package": "@petercjl/tbcli",
+  "package": "@lumyne/tbcli",
   "version": "0.13.0",
   "tool": "tbcli",
   "entry": "scripts/tbcli.mjs",
